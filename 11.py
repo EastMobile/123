@@ -1,0 +1,16 @@
+import numpy as np
+t = np.loadtxt('34.txt', comments='#')
+a =t.mean()
+b=t.min()
+c = t.max()
+print(a,b,c)
+print(len(t[t>25]), len(t[t<18]))
+m=t.reshape(10,24)
+print(m.mean(axis=1))
+k= m.argmax(axis=1)
+k1= m.max(axis=1)
+for i in range(10):
+    print(i+1,k[i],k1[i])
+an = np.abs(m-a)>3*t.std()
+print(an.sum())
+print(m[an])
